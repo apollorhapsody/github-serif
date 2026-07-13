@@ -9,6 +9,15 @@ directly from the jsDelivr CDN URL to decide whether an update is available.
 - **MINOR** — new features (e.g. new UI elements, new GitHub page support)
 - **PATCH** — bug fixes and small tweaks
 
+## 4.3.1
+
+- Fixed the sidebar-collapse ("collapse side pane") toggle disappearing after
+  navigating to a different issue/PR via GitHub's SPA router. It was mounted
+  by `setupSidebar()`, which was never re-invoked from the `pushState`/
+  `replaceState` navigation hook added in 4.2 — only `setup()` was, so the
+  toggle (torn down as part of `_sticky`) never got recreated on client-side
+  navigations. It previously only appeared on a hard page load.
+
 ## 4.3.0
 
 - Added auto-update support via Tampermonkey's `@updateURL` / `@downloadURL`,
