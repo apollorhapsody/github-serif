@@ -9,6 +9,14 @@ directly from the jsDelivr CDN URL to decide whether an update is available.
 - **MINOR** — new features (e.g. new UI elements, new GitHub page support)
 - **PATCH** — bug fixes and small tweaks
 
+## 4.3.2
+
+- Fixed the sidebar-collapse state not carrying over between issues/PRs: if
+  the pane was collapsed before navigating to a different issue via GitHub's
+  SPA router, it now stays collapsed on the next one, and the toggle button's
+  icon/title always match the pane's actual collapsed/expanded state instead
+  of resetting to "expanded" on every navigation.
+
 ## 4.3.1
 
 - Fixed the sidebar-collapse ("collapse side pane") toggle disappearing after
