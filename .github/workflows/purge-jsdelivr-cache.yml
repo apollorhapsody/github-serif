@@ -1,0 +1,17 @@
+name: Purge jsDelivr cache
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/github-serif.js'
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Purge jsDelivr cache for github-serif.js
+        run: |
+          curl --fail --silent --show-error --retry 3 --retry-delay 5 \
+            "https://purge.jsdelivr.net/gh/${{ github.repository }}@main/scripts/github-serif.js"

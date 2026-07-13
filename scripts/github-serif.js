@@ -1,12 +1,16 @@
 // ==UserScript==
 // @name         GitHub Serif – Claude Style
 // @namespace    https://tampermonkey.net/
-// @version      4.2
+// @version      4.3.0
 // @description  Claude-like serif fonts, warm background (light & dark), warm accents, sticky comment box
 // @author       Claude
 // @match        https://github.com/*
 // @grant        GM_addStyle
 // @run-at       document-start
+// @supportURL   https://github.com/themarcocara/github-serif/issues
+// @homepageURL  https://github.com/themarcocara/github-serif
+// @updateURL    https://cdn.jsdelivr.net/gh/themarcocara/github-serif@main/scripts/github-serif.js
+// @downloadURL  https://cdn.jsdelivr.net/gh/themarcocara/github-serif@main/scripts/github-serif.js
 // ==/UserScript==
 
 (function () {
