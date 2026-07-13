@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub Serif – Claude Style
 // @namespace    https://tampermonkey.net/
-// @version      4.3.1
+// @version      4.3.2
 // @description  Claude-like serif fonts, warm background (light & dark), warm accents, sticky comment box
 // @author       Claude
 // @match        https://github.com/*
@@ -58,6 +58,16 @@
   //   never re-ran to recreate it, so the button only ever showed up on the
   //   initial page load.
   //   FIX: Call setupSidebar() from onUrlChange() alongside setup().
+  //
+  // BUG 6 — Sidebar-collapse state not preserved across SPA navigation (v4.3.2):
+  //   Each SPA navigation tears down and recreates the toggle + wrapper, and
+  //   the new toggle was always built in the "expanded" visual state
+  //   regardless of the module-level _sidebarState preference, so a
+  //   collapsed pane would render expanded (with a stale button icon) on
+  //   the next issue until clicked again.
+  //   FIX: Apply _sidebarState to the wrapper/button immediately on mount
+  //   (renderToggle()), so a collapsed preference carries over to the next
+  //   issue and the button always reflects the pane's actual state.
   // ══════════════════════════════════════════════════════════════════════════
 
   GM_addStyle(/*css*/`
@@ -1130,17 +1140,26 @@
     const sidebarToggle = document.createElement('div');
     sidebarToggle.className = 'cs-sidebar-toggle';
     sidebarToggle.setAttribute('role', 'button');
-    sidebarToggle.setAttribute('title', 'Collapse sidebar');
-    sidebarToggle.innerHTML = '☰ <span aria-hidden="true">▸</span>';
 
-    sidebarToggle.addEventListener('click', () => {
-      _sidebarState = !_sidebarState;
+    // _sidebarState is a module-level preference that persists across SPA
+    // navigations (it's not reset by teardown/re-creation of the toggle).
+    // renderToggle() applies that persisted state to the freshly-mounted
+    // wrapper/button so a collapsed pane stays collapsed on the next issue,
+    // and the button icon/title always match the pane's actual state.
+    function renderToggle() {
       wrapper.classList.toggle('cs-sidebar-collapsed', _sidebarState);
       sidebarToggle.title = _sidebarState ? 'Show sidebar' : 'Collapse sidebar';
       sidebarToggle.innerHTML = _sidebarState
         ? '☰ <span aria-hidden="true">◂</span>'
         : '☰ <span aria-hidden="true">▸</span>';
+    }
+
+    sidebarToggle.addEventListener('click', () => {
+      _sidebarState = !_sidebarState;
+      renderToggle();
     });
+
+    renderToggle();
 
     // Place toggle in the sticky button row (next to fullscreen/collapse)
     if (_sticky) {
