@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GitHub Serif – Claude Style
 // @namespace    https://tampermonkey.net/
-// @version      4.3.0
+// @version      4.3.1
 // @description  Claude-like serif fonts, warm background (light & dark), warm accents, sticky comment box
 // @author       Claude
 // @match        https://github.com/*
@@ -48,6 +48,16 @@
   //   FIX: Keep the MutationObserver persistent (never disconnect it).
   //   Add history.pushState / replaceState monkey-patching + popstate
   //   listener to reliably detect SPA navigations.
+  //
+  // BUG 5 — Sidebar-collapse toggle disappears after SPA navigation (v4.3.1):
+  //   setupSidebar() (which mounts .cs-sidebar-toggle) was only bound to
+  //   DOMContentLoaded/turbo:load/turbo:render/pjax:end, never to the
+  //   pushState/replaceState hook added for BUG 4. Navigating issue-to-issue
+  //   fires that hook's onUrlChange(), which calls setup() → teardown(),
+  //   removing the toggle (it lives inside _sticky) — but setupSidebar()
+  //   never re-ran to recreate it, so the button only ever showed up on the
+  //   initial page load.
+  //   FIX: Call setupSidebar() from onUrlChange() alongside setup().
   // ══════════════════════════════════════════════════════════════════════════
 
   GM_addStyle(/*css*/`
@@ -1058,6 +1068,10 @@
   // ── History monkey-patching: detect SPA navigations ───────────────────
   //    GitHub's client-side router calls pushState / replaceState when
   //    navigating between pages. We intercept these to trigger setup().
+  //    NOTE: also re-runs setupSidebar() here — it used to only be bound to
+  //    turbo:load/turbo:render/pjax:end, which don't fire for this kind of
+  //    SPA nav, so the sidebar-collapse toggle (mounted inside _sticky) was
+  //    torn down by setup()'s teardown() and never recreated.
   (function patchHistory() {
     const _pushState    = history.pushState.bind(history);
     const _replaceState = history.replaceState.bind(history);
@@ -1076,6 +1090,7 @@
       if (location.href === _lastUrl) return;
       _lastUrl = location.href;
       setup();
+      setupSidebar();
     }
   })();
 
