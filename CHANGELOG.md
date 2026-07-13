@@ -3,7 +3,7 @@
 Versions follow [Semantic Versioning](https://semver.org/) (`MAJOR.MINOR.PATCH`),
 tracked in the `@version` header of `scripts/github-serif.js`. That header is
 the single source of truth for the installed version — Tampermonkey reads it
-directly from the raw GitHub URL to decide whether an update is available.
+directly from the jsDelivr CDN URL to decide whether an update is available.
 
 - **MAJOR** — breaking changes to selectors/behavior that may require user action
 - **MINOR** — new features (e.g. new UI elements, new GitHub page support)
@@ -12,8 +12,12 @@ directly from the raw GitHub URL to decide whether an update is available.
 ## 4.3.0
 
 - Added auto-update support via Tampermonkey's `@updateURL` / `@downloadURL`,
-  pointing at the raw GitHub URL of this script on `main`. Tampermonkey will
-  periodically check that URL and install newer versions automatically.
+  pointing at the jsDelivr GitHub CDN URL of this script on `main`.
+  Tampermonkey will periodically check that URL and install newer versions
+  automatically.
+- Added a GitHub Action that purges the jsDelivr cache for the script on
+  every push to `main`, so updates propagate promptly despite jsDelivr's
+  longer default cache TTL for branch-tracked files.
 - Adopted semantic versioning going forward.
 
 ## 4.2

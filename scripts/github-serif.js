@@ -9,8 +9,8 @@
 // @run-at       document-start
 // @supportURL   https://github.com/themarcocara/github-serif/issues
 // @homepageURL  https://github.com/themarcocara/github-serif
-// @updateURL    https://raw.githubusercontent.com/themarcocara/github-serif/main/scripts/github-serif.js
-// @downloadURL  https://raw.githubusercontent.com/themarcocara/github-serif/main/scripts/github-serif.js
+// @updateURL    https://cdn.jsdelivr.net/gh/themarcocara/github-serif@main/scripts/github-serif.js
+// @downloadURL  https://cdn.jsdelivr.net/gh/themarcocara/github-serif@main/scripts/github-serif.js
 // ==/UserScript==
 
 (function () {
